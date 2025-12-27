@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Los Santos - Final</title>
+
+    <style>
+        :root {
+            --base-font: clamp(16px, 2.2vw, 24px);
+            --judul: clamp(24px, 5vw, 40px);
+            --subjudul: clamp(22px, 4vw, 36px);
+            --menu-font: clamp(18px, 3vw, 24px);
+            --primary-color: #111;
+            --accent-color: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f2f2f2;
+            font-size: var(--base-font);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        header h2 {
+            font-size: var(--judul);
+        }
+
+        .hamburger {
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100%;
+            background-color: #1a1a1a;
+            padding-top: 80px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 90;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+        }
+
+        nav.show {
+            left: 0;
+        }
+
+        nav button {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #bbb;
+            padding: 20px 25px;
+            font-size: var(--menu-font);
+            text-align: left;
+            cursor: pointer;
+            border-bottom: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        nav button.active-link {
+            color: white;
+            background-color: #222;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 80;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* --- KONTEN --- */
+        .content {
+            padding: 100px 5% 50px 5%;
+            transition: 0.4s;
+        }
+
+        section {
+            display: none;
+            background-color: white;
+            padding: clamp(20px, 5vw, 40px);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section h2 {
+            font-size: var(--subjudul);
+            margin-bottom: 20px;
+            color: #222;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        /* --- STYLE ANGGOTA --- */
+        .anggota-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .anggota-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .anggota-item:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.01);
+        }
+
+        .anggota-nama {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .anggota-foto {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            background-color: #ddd;
+        }
+
+        /* --- RESPONSIVE DESKTOP --- */
+        @media (min-width: 1024px) {
+            .hamburger { display: none; }
+            nav { left: 0; padding-top: 100px; }
+            .content { margin-left: 280px; padding-top: 120px; }
+            .overlay { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Los Santos</h2>
+        <div class="hamburger" id="hamBtn" onclick="toggleMenu()">☰</div>
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav id="menu">
+        <button id="btn-home" class="active-link" onclick="showSection('home')">Home</button>
+        <button id="btn-anggota" onclick="showSection('anggota')">Anggota</button>
+        <button id="btn-foto" onclick="showSection('foto')">Foto</button>
+    </nav>
+
+    <div class="content">
+        <section id="home" class="active">
+            <h2>Home</h2>
+            <p>Welcome to Los Santos website, WILUJEUNG SUMPING.</p>
+        </section>
+
+        <section id="anggota">
+            <h2>Daftar Anggota</h2>
+            <div class="anggota-container">
+                
+                <div class="anggota-item">
+                    <span class="anggota-nama">Sendi</span>
+                    <img src="img/sendi.jpg" alt="Sendi" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Lutfi</span>
+                    <img src="img/lutfi.jpeg" alt="Lutfi" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Pian</span>
+                    <img src="img/pian.jpg" alt="Pian" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Latif</span>
+                    <img src="img/latif.jpg" alt="Latif" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Hadi</span>
+                    <img src="img/hadi.jpg" alt="Hadi" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Alfi</span>
+                    <img src="img/alfi.jpg" alt="Alfi" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Sigit</span>
+                    <img src="img/sigit.jpg" alt="Sigit" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Andhika</span>
+                    <img src="img/andhika.jpg" alt="Andhika" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Rangga</span>
+                    <img src="img/rangga.jpeg" alt="Rangga" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Raffi</span>
+                    <img src="img/raffi.jpg" alt="Raffi" class="anggota-foto">
+                </div>
+
+                <div class="anggota-item">
+                    <span class="anggota-nama">Ramadika</span>
+                    <img src="img/ramadika.jpg" alt="Ramadika" class="anggota-foto">
+                </div>
+
+            </div>
+        </section>
+
+        <section id="foto">
+            <h2>Foto Grup</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px;">
+                <img src="img/1.jpg" alt="Foto Grup" style="width:100%; max-width:500px; border-radius:15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const menu = document.getElementById("menu");
+        const overlay = document.getElementById("overlay");
+        const hamBtn = document.getElementById("hamBtn");
+
+        function toggleMenu() {
+            menu.classList.toggle("show");
+            overlay.classList.toggle("show");
+            hamBtn.innerHTML = menu.classList.contains("show") ? "✕" : "☰";
+        }
+
+        function showSection(id) {
+            document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active-link"));
+            document.getElementById("btn-" + id).classList.add("active-link");
+
+            if (window.innerWidth < 1024 && menu.classList.contains("show")) {
+                toggleMenu();
+            }
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
